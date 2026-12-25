@@ -1,0 +1,11 @@
+# dsh-xingxian（星弦）— DSH bundle patch
+#
+# 通过内置 @deepseek-ai/dsh-mcp-client 桥挂载星弦 MCP stdio server。
+# DSH 启动后模型看到工具名 mcp__xingxian__<tool>（health、snapshot、click、…）。
+# 适配器相对自身解析 server.mjs，仅给子进程加 ELECTRON_RUN_AS_NODE；不写死 profile 路径。
+
+- insert:
+    - id: mcp-dsh-xingxian
+      name: 'dsh-xingxian'
+      config:
+        mode: full

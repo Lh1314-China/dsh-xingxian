@@ -1,0 +1,189 @@
+{
+  "name": "dsh-xingxian",
+  "version": "0.2.1",
+  "title": "星弦",
+  "summary": "给 DSH 装上一双可控的电脑操控之手：Windows 桌面（UIA/截图/OCR/输入/窗口）、浏览器 CDP、终端/文件/进程/注册表/服务等系统操作，全部走统一的策略、审计与软上限。",
+  "capabilities": [
+    "37 个 mcp__xingxian__* 工具：桌面快照/UIA 树/查找/截图/OCR/点击/输入/拖拽/滚动/窗口管理",
+    "系统管理：终端、文件、进程、剪贴板、注册表、服务、系统通知",
+    "浏览器：CDP 快照/查找/点击/输入/截图/标签与登录配置；可选自建 Edge 扩展桥（Native Messaging + 回环桥）",
+    "策略与审计：safe/free 两档、危险动作确认（ask/deny）、敏感文本脱敏、JSONL 审计与 WAL",
+    "软上限：三档配额、输入限速、软暂停、预算整形；模式与配额由用户在设置/侧栏切换，工具本身只读",
+    "批量执行 batch（多步 + 一次观察）；工具发现/开关 tools；safety_mode / user_guide",
+    "支持 DSH 0.4.0-alpha.1 与 0.3.x（兼容范围以 package.json 的声明为准）"
+  ],
+  "limits": [
+    "Windows 桌面操控仅支持 win32；桌面树/OCR/截图依赖本机 Windows 会话与已安装的 PowerShell 7 / Windows OCR 能力（缺依赖时对应工具会如实报错）",
+    "浏览器自动化依赖本机 Edge/Chrome 的 CDP 调试端口；扩展桥与 Edge 加载项材料需用户手动加载/注册，不自动注册商店账号或提交",
+    "高风险动作（启动 .lnk/带参数程序、写系统注册表、服务启停、部分浏览器动作）需显式确认或策略 grant",
+    "不会绕过 UAC/受保护进程；不读取密码框或未授权受保护内容；不替用户上传数据到远端",
+    "安装后需重启 DSH（或重载插件）生效；卸载：dsh plugin --profile desktop remove dsh-xingxian"
+  ],
+  "coworkers": [],
+  "engines": [
+    {
+      "name": "Windows 10/11 x64",
+      "why": "当前只支持 win32 桌面操控后端"
+    },
+    {
+      "name": "Node.js >= 22",
+      "why": "与 DSH 运行时一同提供，插件本身 npm 运行时依赖为零"
+    },
+    {
+      "name": "DeepSeek Harness >= 0.2.0-rc.2 < 0.5.0（兼容声明以 package.json 的 @deepseek-ai/dsh-mcp-client peer 范围为准）",
+      "why": "兼容声明见 package.json；0.4.0-alpha.1 已在隔离环境测试"
+    }
+  ],
+  "next": "装完重启 DSH；对 agent 说「看看当前桌面/截图」或直接调用 mcp__xingxian__health / snapshot / list_windows / browser 等工具。首次使用建议保持 safe 模式。",
+  "tools": [
+    {
+      "name": "health",
+      "what": "后端/DPI/多屏/模式/配额/OCR/浏览器状态"
+    },
+    {
+      "name": "snapshot",
+      "what": "截图 + 有界 UIA 树（summary/full、增量 delta、标注）"
+    },
+    {
+      "name": "accessibility_tree",
+      "what": "仅 UIA 树（有界/缓存/增量）"
+    },
+    {
+      "name": "list_windows",
+      "what": "顶层窗口枚举（z-order、PID、矩形、最小化）"
+    },
+    {
+      "name": "find",
+      "what": "按文本/角色/条件查找控件，UIA 稀疏时回退 OCR"
+    },
+    {
+      "name": "element_info",
+      "what": "元素模式、可操作点、遮挡信息"
+    },
+    {
+      "name": "ocr",
+      "what": "Windows.Media.Ocr 识别（带屏幕物理坐标）"
+    },
+    {
+      "name": "screenshot",
+      "what": "多屏/窗口裁剪/zoom 区域放大/黑帧检测"
+    },
+    {
+      "name": "wait_for",
+      "what": "等待窗口/元素/文本出现或消失"
+    },
+    {
+      "name": "click",
+      "what": "elementId 或坐标点击（左右中键、双击、物理/后台）"
+    },
+    {
+      "name": "double_click",
+      "what": "元素或坐标双击"
+    },
+    {
+      "name": "move",
+      "what": "移动鼠标到元素或坐标（可设步数）"
+    },
+    {
+      "name": "drag",
+      "what": "从 from 拖到 to（元素或坐标）"
+    },
+    {
+      "name": "scroll",
+      "what": "元素/坐标/当前光标处滚轮（垂直/水平）"
+    },
+    {
+      "name": "type_text",
+      "what": "文本输入（uia-value/sendinput/clipboard/background）"
+    },
+    {
+      "name": "keypress",
+      "what": "组合键、长按、键序列"
+    },
+    {
+      "name": "focus",
+      "what": "聚焦元素或激活窗口"
+    },
+    {
+      "name": "invoke",
+      "what": "UIA Invoke/Toggle/Select/Expand 模式动作"
+    },
+    {
+      "name": "set_value",
+      "what": "UIA ValuePattern 写值并回读"
+    },
+    {
+      "name": "activate_window",
+      "what": "按标题/进程/句柄激活窗口"
+    },
+    {
+      "name": "move_window",
+      "what": "移动/缩放/最大化/最小化/还原窗口"
+    },
+    {
+      "name": "close_window",
+      "what": "向窗口发送关闭（WM_CLOSE）"
+    },
+    {
+      "name": "launch_app",
+      "what": "启动程序（带参数或 .lnk 需确认）"
+    },
+    {
+      "name": "terminal",
+      "what": "PowerShell/cmd 执行一次命令（超时 + 进程树终止）"
+    },
+    {
+      "name": "file",
+      "what": "read/write/append/list/stat/hash/mkdir/copy/move/delete/exists"
+    },
+    {
+      "name": "process",
+      "what": "list/start/kill/tree"
+    },
+    {
+      "name": "clipboard",
+      "what": "get/set/clear"
+    },
+    {
+      "name": "registry",
+      "what": "get/set/delete/list（机器级写需确认）"
+    },
+    {
+      "name": "service",
+      "what": "list/query/start/stop/restart（启停需确认）"
+    },
+    {
+      "name": "notify",
+      "what": "Windows Toast 通知"
+    },
+    {
+      "name": "browser",
+      "what": "CDP：status/launch/tabs/open/close/navigate/snapshot/find/click/type/press/text/screenshot/wait/back/forward/reload/select/hover"
+    },
+    {
+      "name": "batch",
+      "what": "多步顺序执行 + 一次观察（支持 target/expect/工作流）"
+    },
+    {
+      "name": "wait",
+      "what": "等待指定毫秒（受软上限整形）"
+    },
+    {
+      "name": "tools",
+      "what": "list/describe/enable/disable/reset 工具发现"
+    },
+    {
+      "name": "audit",
+      "what": "查询最近审计记录（limit/kind/tool）"
+    },
+    {
+      "name": "safety_mode",
+      "what": "只读当前 safe/free 模式与软配额；切换只能由用户在设置页完成"
+    },
+    {
+      "name": "user_guide",
+      "what": "请用户用真实鼠标指向/点击目标，返回屏幕物理坐标"
+    }
+  ],
+  "toolCount": 37
+}

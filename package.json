@@ -1,0 +1,96 @@
+{
+  "name": "dsh-xingxian",
+  "version": "0.2.1",
+  "description": "星弦：从零原创的 DSH 电脑操控插件——Windows 桌面（UIA/截图/OCR/输入/窗口）、浏览器 CDP、系统管理面、单一策略引擎、审计与全维度软上限。",
+  "type": "module",
+  "main": "mcp/dsh-plugin.mjs",
+  "bin": {
+    "xingxian-mcp": "mcp/server.mjs"
+  },
+  "files": [
+    "mcp/",
+    "scripts/",
+    "client/",
+    "extension/",
+    "cordis.patch.yml",
+    "DESIGN.md",
+    "README.md",
+    "README.en.md",
+    "THIRD_PARTY.md",
+    "ORIGINALITY.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-settings",
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ],
+      "platform": "web"
+    }
+  },
+  "exports": {
+    ".": "./mcp/dsh-plugin.mjs",
+    "./client": "./mcp/client.js",
+    "./mcp/server.mjs": "./mcp/server.mjs",
+    "./mcp/dsh-plugin.mjs": "./mcp/dsh-plugin.mjs",
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "selftest": "node mcp/server.mjs --self-test",
+    "build:client": "node scripts/build-client.mjs",
+    "check:client": "node scripts/build-client.mjs --check",
+    "test": "node test/run-all.mjs",
+    "bench": "node bench/bench.mjs"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "mcp",
+    "computer-use",
+    "windows",
+    "uia",
+    "cdp",
+    "desktop-automation",
+    "soft-limits",
+    "星弦"
+  ],
+  "author": {
+    "name": "Lh1314-China",
+    "url": "https://github.com/Lh1314-China"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Lh1314-China/dsh-xingxian.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Lh1314-China/dsh-xingxian/issues"
+  },
+  "homepage": "https://github.com/Lh1314-China/dsh-xingxian#readme",
+  "engines": {
+    "node": ">=22"
+  },
+  "os": [
+    "win32"
+  ],
+  "license": "MIT",
+  "peerDependencies": {
+    "@deepseek-ai/dsh-mcp-client": ">=0.1.0 <0.5.0",
+    "@deepseek-ai/schemastery": ">=3.18.1 <4"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/dsh-mcp-client": {
+      "optional": true
+    },
+    "@deepseek-ai/schemastery": {
+      "optional": true
+    }
+  }
+}

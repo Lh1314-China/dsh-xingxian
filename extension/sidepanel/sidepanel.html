@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>星弦侧栏资料库</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <main class="wrap">
+    <header class="head">
+      <h1>星弦侧栏</h1>
+      <div class="row">
+        <span id="status-badge" class="pill">加载中</span>
+        <button id="btn-refresh">刷新</button>
+      </div>
+    </header>
+    <section class="card">
+      <div class="row"><strong>当前调试与录制</strong><span id="rec-text" class="small">—</span></div>
+      <div class="row">
+        <button id="rec-start">开始录制</button>
+        <button id="rec-stop">停止并保存</button>
+        <button id="rec-replay" disabled>回放首条</button>
+      </div>
+      <div class="small" id="rec-list">暂无录制</div>
+    </section>
+    <section class="card">
+      <div class="row"><strong>标签分组</strong><span class="small" id="gl-list">尚未刷新</span></div>
+      <div class="row">
+        <button id="btn-group-current">当前标签归入星弦组</button>
+        <button id="btn-group-attached">已授权标签归组</button>
+        <button id="btn-list-groups">刷新分组</button>
+      </div>
+    </section>
+    <section class="card">
+      <div class="row"><strong>资料库</strong><span class="small">可选权限按需开启</span></div>
+      <div class="chips" id="perm-chips"></div>
+      <div class="row">
+        <input id="search-input" type="search" placeholder="搜索标签页/书签/历史/下载…">
+        <button id="btn-search">搜索</button>
+      </div>
+      <div id="search-results" class="list"></div>
+    </section>
+    <nav class="tabs" id="tabs">
+      <button data-section="tabs" class="active">标签页</button>
+      <button data-section="bookmarks">书签</button>
+      <button data-section="history">历史</button>
+      <button data-section="recentlyClosed">最近关闭</button>
+      <button data-section="topSites">常用站点</button>
+      <button data-section="downloads">下载</button>
+    </nav>
+    <section class="card">
+      <div id="section-list" class="list"></div>
+    </section>
+    <div id="msg" class="msg" role="status"></div>
+  </main>
+  <script type="module" src="sidepanel.js"></script>
+</body>
+</html>

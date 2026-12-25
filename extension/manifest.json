@@ -1,0 +1,53 @@
+{
+  "manifest_version": 3,
+  "name": "星弦浏览器桥",
+  "incognito": "not_allowed",
+  "short_name": "星弦桥",
+  "version": "0.2.0",
+  "description": "星弦（dsh-xingxian）自建浏览器协作扩展：已登录标签页同源授权调试、侧栏资料库、录制回放与 Native Messaging 桥。",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEArf9J5Nj28PZ8NS0R3IxZ+WuyKy37fZ+ATQHBypEIVLhMTbeSwKq/pVLWjxDIoRkWLe/LKe1QPyebQ0/C3azZQn57ej/DuFqAVGsLaXxk7FNiZKAIXprh0Q+5IqBydGYMgqayJCdcKU3mjhMu8PUlQ9+WUt1vP9xoqtsyXzKkkPn3tpfjjvI2nd0QBb60nXxaYdiXsH2jjWb0bYeAK2pzsXJL9laL40MN9gm4Tnueb4USO3MH4iemjbVKXQosCU01gpMBhBuoLyGtvQJ/m+qoT8Qy4scpC5zOrhoTe6piT0+WDsoGuFEUkOAu9fzsGKDXBsV/pcSFjrxyfiS1ppCpEQIDAQAB",
+  "minimum_chrome_version": "116",
+  "permissions": [
+    "debugger",
+    "nativeMessaging",
+    "tabs",
+    "storage",
+    "tabGroups",
+    "sidePanel",
+    "alarms",
+    "activeTab",
+    "scripting"
+  ],
+  "optional_permissions": [
+    "bookmarks",
+    "history",
+    "sessions",
+    "topSites",
+    "downloads",
+    "contextMenus"
+  ],
+  "host_permissions": [],
+  "background": {
+    "service_worker": "sw.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "星弦浏览器桥",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "side_panel": {
+    "default_path": "sidepanel/sidepanel.html"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

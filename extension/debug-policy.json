@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "defaultAction": "deny",
+  "allowAllOrigins": false,
+  "allowLoopback": true,
+  "allowFileUrls": false,
+  "allowedOrigins": [],
+  "deniedOrigins": [],
+  "maxRecordingEvents": 2000,
+  "maxRecordingDurationMs": 300000,
+  "maxCommandsPerSecond": 40,
+  "idleDisconnectMs": 180000,
+  "description": "星弦调试正向白名单：只有明确加入 allowedOrigins（或用户在 popup/侧栏对当前站点授权）的同源页面才允许附加调试器。"
+}

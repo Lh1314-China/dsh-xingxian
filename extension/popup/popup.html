@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>星弦浏览器桥</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="wrap">
+    <header class="head">
+      <img src="../icons/icon32.png" alt="" width="24" height="24">
+      <div>
+        <h1>星弦浏览器桥</h1>
+        <p id="version" class="muted">加载中…</p>
+      </div>
+    </header>
+    <section class="card" id="native-card">
+      <div class="row"><span>Native 桥</span><strong id="native-state">—</strong></div>
+      <div class="row small"><span>协议</span><span id="native-detail">—</span></div>
+    </section>
+    <section class="card" id="tab-card">
+      <div class="row"><span>当前标签页</span><strong id="tab-title">—</strong></div>
+      <div class="small break" id="tab-origin">—</div>
+      <div class="small" id="tab-verdict">—</div>
+      <div class="actions">
+        <button id="btn-authorize" class="primary">允许当前站点</button>
+        <button id="btn-attach">连接调试</button>
+      </div>
+      <div class="actions">
+        <button id="btn-pause">暂停</button>
+        <button id="btn-resume">恢复</button>
+        <button id="btn-disconnect">断开此标签页</button>
+      </div>
+      <div class="actions">
+        <button id="btn-stop" class="danger">停止全部调试</button>
+        <button id="btn-restart">恢复启用</button>
+      </div>
+    </section>
+    <section class="card" id="demo-card">
+      <div class="row"><span>演示录制</span><span><span id="demo-rec-pill" class="pill rec" hidden>REC</span> <strong id="demo-rec-state">未录制</strong></span></div>
+      <div class="small break" id="demo-rec-detail">录制期间对该标签页启用写围栏，AI 操作会被拦截；60 秒空闲断连豁免，硬上限 15 分钟。</div>
+      <div class="actions">
+        <button id="btn-demo-start">授权并开始演示录制</button>
+        <button id="btn-demo-stop" class="danger" hidden>停止录制</button>
+      </div>
+    </section>
+    <section class="card">
+      <div class="row"><span>调试策略</span><span id="policy-stopped" class="pill">活跃</span></div>
+      <div class="small">已授权站点：<span id="grants-count">0</span> · 已连接标签页：<span id="attached-count">0</span></div>
+      <div class="small">录制：<span id="rec-state">未录制</span></div>
+    </section>
+    <section class="card" id="update-card">
+      <div class="row"><span>扩展更新</span><strong id="update-state">—</strong></div>
+      <div class="small">只检查不自动升级；Edge 商店版由浏览器更新，开发版发现新版后可手动重载生效。</div>
+      <div class="actions">
+        <button id="btn-check-update">检查更新</button>
+        <button id="btn-reload" hidden>重载扩展</button>
+      </div>
+    </section>
+    <footer class="foot">
+      <button id="btn-panel">打开侧栏资料库</button>
+      <button id="btn-reconnect">重连 Native</button>
+      <button id="btn-revoke">撤销当前站点授权</button>
+    </footer>
+    <div id="msg" class="msg" role="status"></div>
+  </main>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

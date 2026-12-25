@@ -1,0 +1,9 @@
+{
+  "name": "com.xingxian.bridge",
+  "description": "星弦浏览器桥 Native Messaging Host",
+  "path": "__HOST_PATH__",
+  "type": "stdio",
+  "allowed_origins": [
+    "chrome-extension://imfpbfoondjdpaejgeepilmmkijgjgkn/"
+  ]
+}
